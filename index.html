@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Nishanth's AR Multi-Marker Portal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <script src="https://aframe.io/releases/1.3.0/aframe.min.js"></script>
+    <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
+    
+    <script>
+      // Logic to handle the redirects
+      AFRAME.registerComponent('marker-handler', {
+        init: function () {
+          const marker = this.el;
+          const markerId = marker.id;
+
+          // Define your 4 GitHub links here
+          const links = {
+            'marker1': 'https://github.com/your-username/repo1',
+            'marker2': 'https://github.com/your-username/repo2',
+            'marker3': 'https://github.com/your-username/repo3',
+            'marker4': 'https://github.com/your-username/repo4'
+          };
+
+          marker.addEventListener('markerFound', () => {
+            console.log("Marker Found: " + markerId);
+            // Redirect after a tiny delay so the user sees the AR effect
+            setTimeout(() => {
+              window.location.href = links[markerId];
+            }, 500); 
+          });
+        }
+      });
+    </script>
+  </head>
+
+  <body style="margin: 0px; overflow: hidden;">
+    <a-scene embedded arjs="sourceType: webcam; debugUIEnabled: false; detectionMode: mono_and_matrix; matrixCodeType: 3x3;">
+      
+      <a-marker type="pattern" url="markers/pattern-marker1.patt" id="marker1" marker-handler>
+        <a-plane position="0 0 0" rotation="-90 0 0" material="color: #FFD700; opacity: 0.6;" scale="1 1 1">
+           <a-text value="Loading Link 1..." align="center" rotation="0 0 0" position="0 0 0.1" scale="0.5 0.5 0.5"></a-text>
+        </a-plane>
+      </a-marker>
+
+      <a-marker type="pattern" url="markers/pattern-marker2.patt" id="marker2" marker-handler>
+        <a-plane position="0 0 0" rotation="-90 0 0" material="color: #C0C0C0; opacity: 0.6;" scale="1 1 1">
+           <a-text value="Loading Link 2..." align="center" rotation="0 0 0" position="0 0 0.1" scale="0.5 0.5 0.5"></a-text>
+        </a-plane>
+      </a-marker>
+
+      <a-marker type="pattern" url="markers/pattern-marker3.patt" id="marker3" marker-handler>
+        <a-plane position="0 0 0" rotation="-90 0 0" material="color: #CD7F32; opacity: 0.6;" scale="1 1 1">
+           <a-text value="Loading Link 3..." align="center" rotation="0 0 0" position="0 0 0.1" scale="0.5 0.5 0.5"></a-text>
+        </a-plane>
+      </a-marker>
+
+      <a-marker type="pattern" url="markers/pattern-marker4.patt" id="marker4" marker-handler>
+        <a-plane position="0 0 0" rotation="-90 0 0" material="color: #4CAF50; opacity: 0.6;" scale="1 1 1">
+           <a-text value="Loading Link 4..." align="center" rotation="0 0 0" position="0 0 0.1" scale="0.5 0.5 0.5"></a-text>
+        </a-plane>
+      </a-marker>
+
+      <a-entity camera></a-entity>
+    </a-scene>
+  </body>
+</html>
